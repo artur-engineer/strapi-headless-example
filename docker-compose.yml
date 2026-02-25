@@ -1,0 +1,25 @@
+version: "3"
+services:
+  cms: 
+    image: ecommerce-strapi:latest
+    hostname: ecommerce-strapi
+    container_name: ecommerce-strapi
+    restart: unless-stopped
+    environment:
+      TZ: "Europe/Warsaw"
+      JWT_SECRET: UPbASuVe45/t37dDXBkH2A== #only for local env
+      ADMIN_JWT_SECRET: stub_secret_key #only for local env
+      APP_KEYS: key1,key2,key3,key4 #only for local env
+      API_TOKEN_SALT: stub_api_token_salt #only for local env
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./config:/opt/app/config
+      - ./src:/opt/app/src
+      - ./package.json:/opt/package.json
+      - ./package-lock.json:/opt/package-lock.json
+      - ./public/uploads:/opt/app/public/uploads
+
+volumes:
+  aziemianski-strapi-data:
+  aziemianski-strapi-uploads:
